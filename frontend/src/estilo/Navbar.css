@@ -1,0 +1,42 @@
+/** Rectangulo superior **/
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  background-color: #000000;
+  border-bottom: 10px solid #a3e635;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  color: #a3e635;
+}
+
+/** Boton Ingresar **/
+.btn-login {
+  background-color: #2e2e2e;
+  color: #a3e635;
+  border: 5px solid #a3e635;
+  border-radius: 9999px;
+  padding: 0.55rem 1.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-login:hover {
+  background-color: #a3e635;
+  border-color: #3e5813;
+  color: #2e2e2e;
+}

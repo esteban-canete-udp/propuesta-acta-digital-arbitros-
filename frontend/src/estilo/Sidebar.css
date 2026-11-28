@@ -1,0 +1,138 @@
+/** Recuadro de categorias a la izquierda **/
+.sidebar {
+  width: 280px;
+  background-color: #111111;
+  border-right: 3px solid #a3e635;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar-heading {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #a3e635;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #2e2e2e;
+}
+
+/** Cada bloque rectangular de categoria principal **/
+.category-card {
+  background-color: #2e2e2e;
+  border: 1px solid #3e5813;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.category-card:hover {
+  border-color: #a3e635;
+}
+
+.category-card > summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  background-color: #2e2e2e;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.category-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.category-card > summary:hover {
+  background-color: #000000;
+  color: #a3e635;
+}
+
+.arrow {
+  font-size: 0.75rem;
+  color: #a3e635;
+  transition: transform 0.2s ease;
+}
+
+.category-card[open] > summary .arrow,
+.sub-category[open] > summary .sub-arrow {
+  transform: rotate(180deg);
+}
+
+/** categorias #1 **/
+.category-body {
+  background-color: #111111;
+  border-top: 1px solid #2e2e2e;
+  padding: 0.25rem 0;
+}
+
+/** subcategorias #2 **/
+.sub-category {
+  border-bottom: 1px solid #2e2e2e;
+}
+
+.sub-category summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 1rem 0.6rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #dddddd;
+  cursor: pointer;
+  user-select: none;
+  background-color: #000000;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sub-category summary::-webkit-details-marker {
+  display: none;
+}
+
+.sub-category summary:hover {
+  background-color: #2e2e2e;
+  color: #a3e635;
+}
+
+.sub-arrow {
+  font-size: 0.65rem;
+  color: #a3e635;
+  transition: transform 0.2s ease;
+}
+
+/** Items finales (Equipos / Paises especificos) **/
+.sub-body {
+  background-color: #000000;
+  padding: 0.2rem 0;
+}
+
+.category-item {
+  display: block;
+  padding: 0.45rem 1rem 0.45rem 2rem;
+  color: #999999;
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.category-item:hover {
+  background-color: #2e2e2e;
+  color: #a3e635;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 3px solid #a3e635;
+      }
+}

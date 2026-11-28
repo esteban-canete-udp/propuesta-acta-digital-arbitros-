@@ -1,0 +1,83 @@
+/** Recuadro de Partidos del Día (Izquierda) **/
+.partidos-dia {
+  flex: 1;
+  min-height: 380px;
+  background-color: #1e1e1e;
+  border: 3px solid #a3e635;
+  border-radius: 3px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.partidos-header {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #a3e635;
+  text-transform: uppercase;
+  border-bottom: 2px solid #a3e635;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+/** Estilos agregados para las Tarjetas con Marcador **/
+.tarjeta-marcador {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid #a3e635;
+  padding: 10px 15px;
+  border-radius: 4px;
+  background-color: #111111;
+}
+
+.nombre-equipo {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  flex: 1;
+  text-align: center;
+}
+
+.marcador-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2e2e2e;
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1px solid #a3e635;
+}
+
+.goles {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #a3e635;
+}
+
+.separador {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.partido-item {
+  display: flex;
+  justify-content: space-between;
+  color: #dfd4d4;
+  font-size: 0.95rem;
+}
+
+.hora {
+  color: #a3e635;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    /** apilar marcador **/
+    .tarjeta-marcador {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+      }
+}
