@@ -1,4 +1,4 @@
-import Inicio from './pages/Inicio.jsx';
+import Inicio from './pagina/Inicio.jsx';
 
 function App() {
     return <Inicio />;

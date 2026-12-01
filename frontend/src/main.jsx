@@ -1,13 +1,14 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
-import './styles/Global.css';
-import './styles/Navbar.css';
-import './styles/Sidebar.css';
-import './styles/PartidosDia.css';
-import './styles/Calendario.css';
-import './styles/BuscadorArbitros.css';
-import './styles/LoginModal.css';
+
+import './estilo/Global.css';
+import './estilo/Navbar.css';
+import './estilo/Sidebar.css';
+import './estilo/PartidosDia.css';
+import './estilo/BuscadorArbitros.css';
+import './estilo/Calendario.css';
+import './estilo/LoginModal.css';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
