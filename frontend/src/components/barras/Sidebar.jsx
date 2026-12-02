@@ -23,11 +23,18 @@ const CATEGORIAS_MOCK = [
     },
 ];
 
-function Sidebar({ ligaSeleccionada, onSeleccionarLiga }) {
-    const manejarClickLiga = (e, nombreLiga) => {
+function Sidebar({ filtroSeleccionado, onSeleccionarFiltro }) {
+    const manejarClickFiltro = (e, tipo, valor) => {
         e.preventDefault();
-        onSeleccionarLiga(ligaSeleccionada === nombreLiga ? null : nombreLiga);
+        if (filtroSeleccionado?.tipo === tipo && filtroSeleccionado?.valor === valor) {
+            onSeleccionarFiltro(null);
+        } else {
+            onSeleccionarFiltro({ tipo, valor });
+        }
     };
+
+    const estaActivo = (tipo, valor) =>
+        filtroSeleccionado?.tipo === tipo && filtroSeleccionado?.valor === valor;
 
     return (
         <aside className="sidebar">
@@ -49,17 +56,17 @@ function Sidebar({ ligaSeleccionada, onSeleccionarLiga }) {
                                 <div className="sub-body">
                                     <a
                                         href="#"
-                                        className={`category-item ${ligaSeleccionada === pais.liga ? 'active' : ''}`}
-                                        onClick={(e) => manejarClickLiga(e, pais.liga)}
+                                        className={`category-item ${estaActivo('liga', pais.liga) ? 'active' : ''}`}
+                                        onClick={(e) => manejarClickFiltro(e, 'liga', pais.liga)}
                                     >
-                                        🏆 {pais.liga} (En vivo)
+                                        🏆 {pais.liga}
                                     </a>
                                     {pais.equipos.map((equipo) => (
                                         <a
                                             key={equipo}
                                             href="#"
-                                            className="category-item"
-                                            onClick={(e) => e.preventDefault()}
+                                            className={`category-item ${estaActivo('equipo', equipo) ? 'active' : ''}`}
+                                            onClick={(e) => manejarClickFiltro(e, 'equipo', equipo)}
                                         >
                                             {equipo}
                                         </a>

@@ -6,9 +6,11 @@ import PartidosDia from '../components/partidos/PartidosDia.jsx';
 import BuscadorArbitros from '../components/arbitros/BuscadorArbitros.jsx';
 import Calendario from '../components/calendario/Calendario.jsx';
 import LoginModal from '../components/login/LoginModal.jsx';
+
 function Inicio() {
     const [modalAbierto, setModalAbierto] = useState(false);
-    const [ligaSeleccionada, setLigaSeleccionada] = useState(null);
+    // filtroSeleccionado: { tipo: 'liga' | 'equipo', valor: string } | null
+    const [filtroSeleccionado, setFiltroSeleccionado] = useState(null);
 
     function abrirModal() { setModalAbierto(true); }
     function cerrarModal() { setModalAbierto(false); }
@@ -18,13 +20,15 @@ function Inicio() {
             <Navbar abrirModal={abrirModal} />
             <div className="main-container">
                 <Sidebar
-                    ligaSeleccionada={ligaSeleccionada}
-                    onSeleccionarLiga={setLigaSeleccionada}/>
+                    filtroSeleccionado={filtroSeleccionado}
+                    onSeleccionarFiltro={setFiltroSeleccionado}
+                />
                 <main className="content-area-tres-columnas">
                     <div className="columna-central">
                         <PartidosDia
-                            ligaSeleccionada={ligaSeleccionada}
-                            onLimpiarFiltro={() => setLigaSeleccionada(null)}/>
+                            filtroSeleccionado={filtroSeleccionado}
+                            onLimpiarFiltro={() => setFiltroSeleccionado(null)}
+                        />
                         <BuscadorArbitros />
                     </div>
                     <Calendario />

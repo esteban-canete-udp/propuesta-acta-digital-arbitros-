@@ -130,3 +130,35 @@
   text-align: center;
   padding: 2rem 0;
 }
+
+.seccion-titulo {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #a3e635;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+.seccion-titulo.programados {
+  color: #dddddd;
+  margin-top: 15px;
+  border-top: 1px solid #2e2e2e;
+  padding-top: 12px;
+}
+
+.tarjeta-marcador.programado {
+  border-color: #3e5813;
+}
+
+.vs-texto {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #dddddd;
+  padding: 0 6px;
+}
+
+.fecha-programada {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #bbbbbb;
+}
