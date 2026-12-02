@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ListaArbitros from './ListaArbitros.jsx';
 import TarjetaArbitro from './TarjetaArbitro.jsx';
-import arbitros from './datosArbitros.js';
+import arbitros from './datosarbitros.js';
 function BuscadorArbitros() {
     const[busqueda,setBusqueda] = useState('');
     const[seleccionado, setSeleccionado] = useState(null);
