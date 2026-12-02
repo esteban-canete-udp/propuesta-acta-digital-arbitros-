@@ -1,15 +1,28 @@
-function Marcador({ local, visitante, golesLocal, golesVisitante, minuto, liga }) {
+function Marcador({ partido, mostrarLiga }) {
+    const { local, visitante, golesLocal, golesVisitante, estado, minuto, fecha, hora, liga } = partido;
+    const esEnVivo = estado === 'en_vivo';
+
     return (
-        <div className="tarjeta-marcador">
+        <div className={`tarjeta-marcador ${!esEnVivo ? 'programado' : ''}`}>
             <span className="nombre-equipo">{local}</span>
             <div className="marcador-centro">
-                {liga && <span className="etiqueta-liga">{liga}</span>}
+                {mostrarLiga && <span className="etiqueta-liga">{liga}</span>}
                 <div className="marcador-box">
-                    <span className="goles">{golesLocal}</span>
-                    <span className="separador">-</span>
-                    <span className="goles">{golesVisitante}</span>
+                    {esEnVivo ? (
+                        <>
+                            <span className="goles">{golesLocal}</span>
+                            <span className="separador">-</span>
+                            <span className="goles">{golesVisitante}</span>
+                        </>
+                    ) : (
+                        <span className="vs-texto">VS</span>
+                    )}
                 </div>
-                {minuto && <span className="minuto-vivo">● {minuto}</span>}
+                {esEnVivo ? (
+                    <span className="minuto-vivo">● {minuto}</span>
+                ) : (
+                    <span className="fecha-programada">{fecha} • {hora}</span>
+                )}
             </div>
             <span className="nombre-equipo">{visitante}</span>
         </div>
