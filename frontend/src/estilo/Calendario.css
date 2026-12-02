@@ -1,56 +1,272 @@
-.calendario-contenedor {
-    flex: 1;
-    background-color: #1e1e1e;
-    border: 3px solid #a3e635;
-    border-radius: 3px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.calendario-header {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #ffffff;
-    border-bottom: 2px solid #a3e635;
-    padding-bottom: 8px;
-}
-
-.calendario-lineas {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-top: 10px;
-}
-
-.linea-calendario {
-    height: 2px;
-    background-color: #a3e635;
-    width: 100%;
-    opacity: 0.7;
-}
-
-.calendario-falso {
-    flex: 1;
-    min-height: 350px;
-    width: 100%;
-    margin: 0;
-    border: 2px dashed #a0a0a0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #a0a0a0;
-    background-color: #1e1e1e;
-}
-
 .columna-derecha-calendario {
-    flex: 1.2;
-    display: flex;
-    flex-direction: column;
+  width: 270px;
+  min-width: 270px;
+  max-width: 270px;
+  flex-shrink: 0;
 }
 
-.columna-derecha-calendario .calendario-contenedor {
-    height: 100%;
-    min-height: 500px;
+.calendario-contenedor {
+  background-color:  #1c1f24;
+  border: 1.5px solid #84cc16;
+  border-radius: 12px;
+  padding: 18px 14px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.calendario-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendario-titulo {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #a3e635;
+  letter-spacing: -0.3px;
+}
+
+.calendario-flechas {
+  display: flex;
+  gap: 5px;
+}
+
+.cal-flecha-btn {
+  background: transparent;
+  border: 1px solid #2e3338;
+  color: #9ca3af;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.cal-flecha-btn:hover {
+  border-color: #84cc16;
+  color: #84cc16;
+}
+
+.calendario-separador {
+  height: 1.5px;
+  background-color: #84cc16;
+  margin: 12px 0 12px 0;
+}
+
+.calendario-subtitulo {
+  margin: 0 0 16px 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: #9ca3af;
+}
+
+.calendario-grilla {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.cal-encabezado-dia {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #84cc16;
+  padding-bottom: 6px;
+}
+
+.cal-vacio {
+  height: 30px;
+}
+
+.cal-celda-dia {
+  height: 30px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+
+.cal-celda-dia:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.cal-celda-dia.tiene-partidos {
+  border-color: #84cc16;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cal-celda-dia.seleccionado {
+  background-color: rgba(132, 204, 22, 0.22);
+  border-color: #84cc16;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.cal-limpiar-filtro {
+  margin-top: 14px;
+  padding: 8px 10px;
+  background-color: rgba(132, 204, 22, 0.12);
+  border: 1px solid #84cc16;
+  border-radius: 7px;
+  color: #84cc16;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cal-limpiar-filtro:hover {
+  background-color: #84cc16;
+  color: #111315;
+}
+
+.calendario-contenedor {
+  background-color: #111315;
+  border: 1.5px solid #84cc16;
+  border-radius: 14px;
+  padding: 24px 20px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.calendario-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendario-titulo {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+}
+
+.calendario-flechas {
+  display: flex;
+  gap: 6px;
+}
+
+.cal-flecha-btn {
+  background: transparent;
+  border: 1px solid #2e3338;
+  color: #9ca3af;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.cal-flecha-btn:hover {
+  border-color: #84cc16;
+  color: #84cc16;
+}
+
+.calendario-separador {
+  height: 1.5px;
+  background-color: #84cc16;
+  margin: 14px 0 16px 0;
+}
+
+.calendario-subtitulo {
+  margin: 0 0 22px 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #9ca3af;
+}
+
+.calendario-grilla {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.cal-encabezado-dia {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #84cc16;
+  padding-bottom: 8px;
+}
+
+.cal-vacio {
+  height: 36px;
+}
+
+.cal-celda-dia {
+  height: 36px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #6b7280;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.cal-celda-dia:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.cal-celda-dia.tiene-partidos {
+  border-color: #84cc16;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cal-celda-dia.seleccionado {
+  background-color: rgba(132, 204, 22, 0.22);
+  border-color: #84cc16;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.cal-limpiar-filtro {
+  margin-top: 20px;
+  padding: 9px 12px;
+  background-color: rgba(132, 204, 22, 0.12);
+  border: 1px solid #84cc16;
+  border-radius: 8px;
+  color: #84cc16;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cal-limpiar-filtro:hover {
+  background-color: #84cc16;
+  color: #111315;
 }
