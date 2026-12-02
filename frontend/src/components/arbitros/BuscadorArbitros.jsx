@@ -3,7 +3,7 @@ import ListaArbitros from './ListaArbitros.jsx';
 import TarjetaArbitro from './TarjetaArbitro.jsx';
 import arbitros from './datosArbitros.js';
 function BuscadorArbitros() {
-    const[busqueda,setBusqeuda] = useState('');
+    const[busqueda,setBusqueda] = useState('');
     const[seleccionado, setSeleccionado] = useState(null);
 
     const resultados = arbitros.filter(arbitro => arbitro.nombre.toLowerCase().includes(

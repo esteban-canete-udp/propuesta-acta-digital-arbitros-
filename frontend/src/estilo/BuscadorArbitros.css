@@ -55,3 +55,30 @@
         width: 100% !important;
     }
 }
+
+/*seleccion de resultado en la busqueda */
+.contenedor-resultados {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.resultado-arbitro {
+    width: 100%;
+    background: transparent;
+    color: #dfd4d4;
+    border: none;
+    border-bottom: 2px solid #a3e635;
+    padding: 10px;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.resultado-arbitro:last-child {
+    border-bottom: none;
+}
+
+.resultado-arbitro:hover {
+    background-color: #3e5813;
+    color: white;
+}
