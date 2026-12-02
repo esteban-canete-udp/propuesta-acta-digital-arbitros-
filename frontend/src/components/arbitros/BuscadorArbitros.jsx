@@ -12,7 +12,7 @@ function BuscadorArbitros() {
         )
     );
 
-    Return (
+    return (
 
         <div className="Busqueda_arbitros_y_informacion">
 

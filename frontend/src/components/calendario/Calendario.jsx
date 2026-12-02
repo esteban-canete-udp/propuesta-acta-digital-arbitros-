@@ -18,14 +18,14 @@ export default function Calendario({
       const [y, m] = fechaSeleccionada.split("-").map(Number);
       return new Date(y, m - 1, 1);
     }
-    return new Date(2026, 8, 1); // Septiembre 2026 por defecto
+    return new Date(2026, 11, 1); // Diciembre 2026 (mes actual de los partidos)
   });
 
   const anio = mesActual.getFullYear();
   const mes = mesActual.getMonth();
 
-  // Fechas en formato YYYY-MM-DD que tienen partidos
-  const diasConPartidos = new Set(partidos.map((p) => p.fecha));
+  
+  const diasConPartidos = new Set(partidos.map((p) => p.fechaISO || p.fecha));
 
   const primerDiaSemana = new Date(anio, mes, 1).getDay();
   const offsetLunes = primerDiaSemana === 0 ? 6 : primerDiaSemana - 1;
@@ -73,6 +73,7 @@ export default function Calendario({
         <div className="calendario-separador" />
 
         <p className="calendario-subtitulo">
+      
         </p>
 
         <div className="calendario-grilla">
