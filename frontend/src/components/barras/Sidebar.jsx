@@ -1,91 +1,75 @@
-function Sidebar() {
+const CATEGORIAS_MOCK = [
+    {
+        continente: 'Europa',
+        paises: [
+            { nombre: 'España', liga: 'LaLiga', equipos: ['Real Madrid', 'FC Barcelona'] },
+            { nombre: 'Inglaterra', liga: 'Premier League', equipos: ['Manchester City', 'Manchester United'] },
+            { nombre: 'Francia', liga: 'Ligue 1', equipos: ['PSG', 'Olympique de Marsella'] },
+        ],
+    },
+    {
+        continente: 'SudAmérica',
+        paises: [
+            { nombre: 'Argentina', liga: 'Liga Profesional', equipos: ['Boca Juniors', 'River Plate'] },
+            { nombre: 'Chile', liga: 'Campeonato Nacional', equipos: ['Colo-Colo', 'Universidad de Chile'] },
+        ],
+    },
+    {
+        continente: 'Selecciones',
+        paises: [
+            { nombre: 'Conmebol', liga: 'Eliminatorias Conmebol', equipos: ['Argentina', 'Chile'] },
+            { nombre: 'UEFA', liga: 'UEFA Nations League', equipos: ['España', 'Francia'] },
+        ],
+    },
+];
+
+function Sidebar({ ligaSeleccionada, onSeleccionarLiga }) {
+    const manejarClickLiga = (e, nombreLiga) => {
+        e.preventDefault();
+        onSeleccionarLiga(ligaSeleccionada === nombreLiga ? null : nombreLiga);
+    };
+
     return (
         <aside className="sidebar">
             <div className="sidebar-heading">Categorías</div>
-            <details className="category-card">
-                <summary>
-                    <span>Europa</span>
-                    <span className="arrow">▼</span>
-                </summary>
-                <div className="category-body">
-                    <details className="sub-category">
-                        <summary>
-                            <span>España</span>
-                            <span className="sub-arrow">▼</span>
-                        </summary>
-                        <div className="sub-body">
-                            <a href="#" className="category-item">Real Madrid</a>
-                            <a href="#" className="category-item">FC Barcelona</a>
-                        </div>
-                    </details>
-                    <details className="sub-category">
-                        <summary>
-                            <span>Inglaterra</span>
-                            <span className="sub-arrow">▼</span>
-                        </summary>
-                        <div className="sub-body">
-                            <a href="#" className="category-item">Manchester City</a>
-                            <a href="#" className="category-item">Manchester United</a>
-                        </div>
-                    </details>
-                </div>
-            </details>
-            <details className="category-card">
-                <summary>
-                    <span>SudAmérica</span>
-                    <span className="arrow">▼</span>
-                </summary>
-                <div className="category-body">
-                    <details className="sub-category">
-                        <summary>
-                            <span>Argentina</span>
-                            <span className="sub-arrow">▼</span>
-                        </summary>
-                        <div className="sub-body">
-                            <a href="#" className="category-item">Boca Juniors</a>
-                            <a href="#" className="category-item">River Plate</a>
-                        </div>
-                    </details>
-                    <details className="sub-category">
-                        <summary>
-                            <span>Chile</span>
-                            <span className="sub-arrow">▼</span>
-                        </summary>
-                        <div className="sub-body">
-                            <a href="#" className="category-item">Colo-Colo</a>
-                            <a href="#" className="category-item">Universidad de Chile</a>
-                        </div>
-                    </details>
-                </div>
-            </details>
-            <details className="category-card">
-                <summary>
-                    <span>Selecciones</span>
-                    <span className="arrow">▼</span>
-                </summary>
-                <div className="category-body">
-                    <details className="sub-category">
-                        <summary>
-                            <span>Conmebol</span>
-                            <span className="sub-arrow">▼</span>
-                        </summary>
-                        <div className="sub-body">
-                            <a href="#" className="category-item">Argentina</a>
-                            <a href="#" className="category-item">Chile</a>
-                        </div>
-                    </details>
-                    <details className="sub-category">
-                        <summary>
-                            <span>UEFA</span>
-                            <span className="sub-arrow">▼</span>
-                        </summary>
-                        <div className="sub-body">
-                            <a href="#" className="category-item">España</a>
-                            <a href="#" className="category-item">Francia</a>
-                        </div>
-                    </details>
-                </div>
-            </details>
+
+            {CATEGORIAS_MOCK.map((cat) => (
+                <details className="category-card" key={cat.continente}>
+                    <summary>
+                        <span>{cat.continente}</span>
+                        <span className="arrow">▼</span>
+                    </summary>
+                    <div className="category-body">
+                        {cat.paises.map((pais) => (
+                            <details className="sub-category" key={pais.nombre}>
+                                <summary>
+                                    <span>{pais.nombre}</span>
+                                    <span className="sub-arrow">▼</span>
+                                </summary>
+                                <div className="sub-body">
+                                    <a
+                                        href="#"
+                                        className={`category-item ${ligaSeleccionada === pais.liga ? 'active' : ''}`}
+                                        onClick={(e) => manejarClickLiga(e, pais.liga)}
+                                    >
+                                        🏆 {pais.liga} (En vivo)
+                                    </a>
+                                    {pais.equipos.map((equipo) => (
+                                        <a
+                                            key={equipo}
+                                            href="#"
+                                            className="category-item"
+                                            onClick={(e) => e.preventDefault()}
+                                        >
+                                            {equipo}
+                                        </a>
+                                    ))}
+                                </div>
+                            </details>
+                        ))}
+                    </div>
+                </details>
+            ))}
         </aside>
     );
 }

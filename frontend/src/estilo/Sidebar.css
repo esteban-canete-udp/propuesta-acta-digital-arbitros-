@@ -136,3 +136,10 @@
         border-bottom: 3px solid #a3e635;
       }
 }
+
+.category-item.active {
+  background-color: #2e2e2e;
+  color: #a3e635;
+  font-weight: 700;
+  border-left: 3px solid #a3e635;
+}
