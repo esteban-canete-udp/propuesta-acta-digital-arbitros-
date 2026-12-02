@@ -1,11 +1,27 @@
-function ListaArbitros() {
+function ListaArbitros({ arbitros, seleccionar }) {
+
     return (
         <div className="contenedor-resultados">
-            <span className="texto-arbitro">arbitro 1</span>
-            <div className="linea-arbitro"></div>
-            <span className="texto-arbitro">arbitro 2</span>
-            <div className="linea-arbitro"></div>
-            <span className="texto-arbitro">arbitro 3</span>
+
+            {arbitros.length === 0 && (
+                <span className="texto-arbitro">
+                    No se encontro el arbitro
+                </span>
+            )}
+
+            {arbitros.map(arbitro => (
+
+                <button
+                    type="button"
+                    key={arbitro.id}
+                    className="resultado-arbitro"
+                    onClick={() => seleccionar(arbitro)}
+                >
+                    {arbitro.nombre}
+                </button>
+
+            ))}
+
         </div>
     );
 }
