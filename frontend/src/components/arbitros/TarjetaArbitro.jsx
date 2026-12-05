@@ -9,13 +9,13 @@ function TarjetaArbitro({ arbitro, cerrar }) {
 
                 <h3>{arbitro.nombre}</h3>
 
-                <boton
-                    type="boton"
-                    className="cerrar-arbitro"
-                    onClick={cerrar}
-                >
-                    x
-                </boton>
+                    <boton
+    type="boton"
+    className="cerrar-arbitro"
+    onClick={cerrar}
+                    >
+    x
+                    </boton>
 
             </div>
 

@@ -1,0 +1,21 @@
+.tarjeta_del_arbitro {
+    background-color: #2e2e2e;
+    padding: 15px;
+    color: white;
+}
+
+.top_del_arbitro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.cerrar-arbitro {
+    background: transparent;
+    border: none;
+    color: #a3e635;
+    font-size: 22px;
+    cursor: pointer;
+    margin-left: auto;
+}

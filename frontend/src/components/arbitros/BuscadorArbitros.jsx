@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import ListaArbitros from './ListaArbitros.jsx';
 import TarjetaArbitro from './TarjetaArbitro.jsx';
-import arbitros from './datosarbitro.js';
+import { obtenerArbitros } from '../../backend_comunicacion/arbitros.service.js';
 function BuscadorArbitros() {
     const[busqueda,setBusqueda] = useState('');
     const[seleccionado, setSeleccionado] = useState(null);
@@ -59,5 +59,22 @@ function BuscadorArbitros() {
         </div>
     );
 }
+useEffect(() => {
 
+    async function cargarArbitros() {
+        try {
+            const datos = await obtenerArbitros();
+
+            setArbitros(datos);
+
+        } catch (error) {
+            setError(error.message);
+        }
+    }
+
+    cargarArbitros();
+
+}, []);
+const [arbitros, setArbitros] = useState([]);
+const [error, setError] = useState('');
 export default BuscadorArbitros;
