@@ -2,16 +2,35 @@ import { useState, useEffect } from 'react';
 import ListaArbitros from './ListaArbitros.jsx';
 import TarjetaArbitro from './TarjetaArbitro.jsx';
 import { obtenerArbitros } from '../../backend_comunicacion/arbitros.service.js';
+
 function BuscadorArbitros() {
-    const[busqueda,setBusqueda] = useState('');
-    const[seleccionado, setSeleccionado] = useState(null);
+        const [arbitros, setArbitros] = useState([]);
+        const [busqueda, setBusqueda] = useState('');
+        const [seleccionado, setSeleccionado] = useState(null);
+        const [error, setError] = useState('');
 
-    const resultados = arbitros.filter(arbitro => arbitro.nombre.toLowerCase().includes(
-        busqueda.toLowerCase()
+    useEffect(() => {
 
+        async function cargarArbitros() {
+
+            try {
+                    const datos = await obtenerArbitros();
+                    setArbitros(datos);
+                } catch (error) {
+                    setError(error.message);
+
+            }
+        }
+
+        cargarArbitros();
+
+    }, []);
+
+    const resultados = arbitros.filter(arbitro =>
+        arbitro.nombre.toLowerCase().includes(
+            busqueda.toLowerCase()
         )
     );
-
     return (
 
         <div className="Busqueda_arbitros_y_informacion">
@@ -59,22 +78,4 @@ function BuscadorArbitros() {
         </div>
     );
 }
-useEffect(() => {
-
-    async function cargarArbitros() {
-        try {
-            const datos = await obtenerArbitros();
-
-            setArbitros(datos);
-
-        } catch (error) {
-            setError(error.message);
-        }
-    }
-
-    cargarArbitros();
-
-}, []);
-const [arbitros, setArbitros] = useState([]);
-const [error, setError] = useState('');
 export default BuscadorArbitros;
