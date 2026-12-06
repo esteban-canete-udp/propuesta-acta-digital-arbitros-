@@ -40,3 +40,10 @@
   border-color: #3e5813;
   color: #2e2e2e;
 }
+.usuario-conectado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #a3e635;
+    font-weight: 700;
+}

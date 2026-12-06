@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react';
-import { registrarUsuario } from '../../backend_comunicacion/auth.service.js';
+import {
+    registrarUsuario,
+    iniciarSesion
+} from '../../backend_comunicacion/auth.service.js';
 
-function LoginModal({ abierto, cerrarModal }) {
+function LoginModal({ abierto, cerrarModal, onLogin }) {
     const [vista, setVista] = useState('inicio'); // 'inicio' | 'login' | 'registro'
     const [usuario, setUsuario] = useState('');
     const [correo, setCorreo] = useState('');
@@ -35,21 +38,49 @@ function LoginModal({ abierto, cerrarModal }) {
         cerrarModal();
     }
 
-    function manejarLogin(evento) {
-        evento.preventDefault();
-        if (!usuario.trim() || !password.trim()) {
-            setError('Ingresa tu usuario y contraseña.');
-            return;
-        }
+async function manejarLogin(evento) {
 
-        const datosLogin = {
-            usuario: usuario.trim(),
-            password,
-        };
-        console.log('Listo para enviar a MongoDB (login):', datosLogin);
+    evento.preventDefault();
+
+    if (enviando) {
+        return;
+    }
+
+    if (!usuario.trim() || !password.trim()) {
+
+        setError('Ingresar correo y contraseña.');
+
+        return;
+
+    }
+
+    try {
+
+        setEnviando(true);
+        setError('');
+
+        const datosUsuario = await iniciarSesion(
+            usuario.trim(),
+            password
+        );
+
+        onLogin(datosUsuario);
 
         manejarCerrar();
+
+    } catch (err) {
+
+        setError(
+            err.message || 'Error al iniciar sesion'
+        );
+
+    } finally {
+
+        setEnviando(false);
+
     }
+}
+
 
     async function manejarRegistro(evento) {
         evento.preventDefault();
@@ -118,7 +149,7 @@ function LoginModal({ abierto, cerrarModal }) {
                 {vista === 'login' && (
                     <form className="login-form" onSubmit={manejarLogin}>
                         <div className="form-group">
-                            <label htmlFor="login-usuario">Usuario</label>
+                            <label htmlFor="login-usuario">Correo</label>
                             <input
                                 id="login-usuario"
                                 type="text"
@@ -159,9 +190,13 @@ function LoginModal({ abierto, cerrarModal }) {
                             >
                                 ← Volver
                             </button>
-                            <button type="submit" className="btn-submit-login">
-                                Entrar
-                            </button>
+                            <button
+                            type="submit"
+                            className="btn-submit-login"
+                            disabled={enviando}
+                        >                        
+    {enviando ? 'Ingresando...' : 'Entrar'}
+</button>
                         </div>
                     </form>
                 )}
