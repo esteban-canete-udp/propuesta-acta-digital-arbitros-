@@ -145,7 +145,7 @@ const buscarJugadorId = (equipoId, dorsal) =>
 export const CUENTAS_PRUEBA_HITO3 = {
   arbitro: { id: "u-arb-1", nombre: "Arbitro", rol: "arbitro", rolLabel: "Árbitro", arbitroId: 1 },
   coordinador: { id: "u-coord-1", nombre: "Andrea Valdés", rol: "coordinador", rolLabel: "Coordinador", arbitroId: null },
-  admin: { id: "u-admin-1", nombre: "Rodrigo Mena", rol: "admin", rolLabel: "Administrador", arbitroId: null },
+  admin: { id: "u-admin-1", nombre: "Rodrigo Mena", rol: "administrador", rolLabel: "Administrador", arbitroId: null },
 };
 
 // Partidos iniciales de respaldo (si tu componente padre aún no pasa partidosExternos)
@@ -1005,9 +1005,13 @@ export default function ControlArbitralOverlay({
 
   // Permisos diferenciados Hito 3
   const esArbitroDesignado =
-    usuarioActivo?.rol === "arbitro" && usuarioActivo?.arbitroId === partido.arbitroId;
+    usuarioActivo?.rol === "arbitro" &&
+    usuarioActivo?.numeroArbitro === partido.arbitroId;
+    console.log("Numero del arbitro:", usuarioActivo?.numeroArbitro);
+console.log("Arbitro asignado:", partido.arbitroId);
+console.log("Permiso:", esArbitroDesignado);
   const esCoordinador = usuarioActivo?.rol === "coordinador";
-  const esAdmin = usuarioActivo?.rol === "admin";
+  const esAdmin = usuarioActivo?.rol === "administrador";
   const enCurso = partido.estado === "1° Tiempo" || partido.estado === "2° Tiempo";
   const puedeRegistrar = esArbitroDesignado && enCurso && !partido.actaCerrada;
 

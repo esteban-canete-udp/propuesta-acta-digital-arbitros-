@@ -29,7 +29,11 @@ function Inicio() {
 
     // Comprobar el rol del usuario
     const esArbitro = usuario?.rol === 'arbitro';
+    const esAdministrador = usuario?.rol === 'administrador';
 
+    const esCoordinador = usuario?.rol === 'coordinador';
+
+    const tienePermiso = esArbitro || esAdministrador || esCoordinador;
     // Recuperar la sesion al actualizar la pagina
     useEffect(() => {
 
@@ -76,14 +80,13 @@ function Inicio() {
 
     function abrirControlArbitral(partidoId = null) {
 
-        if (!esArbitro) {
-            return;
-        }
-
-        setPartidoControlId(partidoId);
-        setControlAbierto(true);
-
+    if (!tienePermiso) {
+        return;
     }
+
+    setPartidoControlId(partidoId);
+    setControlAbierto(true);
+}
 
     function cerrarControlArbitral() {
         setControlAbierto(false);
@@ -176,7 +179,7 @@ function Inicio() {
 
             {/* Control arbitral exclusivo para arbitros */}
 
-            {esArbitro && (
+            {tienePermiso && (
 
                 <button
                     type="button"
@@ -197,8 +200,13 @@ function Inicio() {
                         cursor: 'pointer',
                         boxShadow: '0 8px 24px rgba(163, 230, 53, 0.35)',
                     }}
-                >
-                    CONTROL ARBITRAL
+                >   
+                {/* que el boton varie segun quien lo usa */}
+                    {esAdministrador
+            ? 'PANEL ADMINISTRATIVO'
+            : esCoordinador
+            ? 'PANEL COORDINADOR'
+            : 'CONTROL ARBITRAL'}
                 </button>
 
             )}
@@ -209,7 +217,7 @@ function Inicio() {
                 onLogin={manejarLogin}
             />
 
-            {esArbitro && (
+            {tienePermiso && (
 
                 <ControlArbitralOverlay
                     abierto={controlAbierto}
