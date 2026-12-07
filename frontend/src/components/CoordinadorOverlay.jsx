@@ -321,7 +321,7 @@ export default function CoordinadorOverlay({
         if (Array.isArray(data) && data.length > 0) return data;
       }
     } catch (e) {
-      // Fallback
+   
     }
     return normalizarPartidosParaHito3(partidosExternos);
   };
@@ -340,7 +340,7 @@ export default function CoordinadorOverlay({
         if (valido) return data;
       }
     } catch (e) {
-      // Fallback
+    
     }
     return JUGADORES_1000;
   });
@@ -349,7 +349,7 @@ export default function CoordinadorOverlay({
   const [partidoId, setPartidoId] = useState(partidoInicialId || partidos[0]?.id || 1);
   const [filtroEstado, setFiltroEstado] = useState("todos");
 
-  // Formulario programar partido
+
   const [progCompeticion, setProgCompeticion] = useState(COMPETICIONES_8[0]);
   const [progFecha, setProgFecha] = useState("2026-12-10");
   const [progHora, setProgHora] = useState("18:00");
@@ -375,7 +375,7 @@ export default function CoordinadorOverlay({
     return () => clearTimeout(t);
   }, [toast]);
 
-  // Sincroniza cambios hechos por el Árbitro al abrir el panel
+ 
   useEffect(() => {
     if (estaAbierto) {
       setPartidos(leerPartidosStorage());
@@ -383,16 +383,16 @@ export default function CoordinadorOverlay({
     }
   }, [estaAbierto, partidoInicialId]);
 
-  // Guarda en el mismo localStorage compartido con ControlArbitralOverlay
+  // Guarda en el mismo localStorage compartidso con ControlArbitralOverlay
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY_PARTIDOS, JSON.stringify(partidos));
     } catch (e) {
-      // Ignora error de cuota
+    
     }
   }, [partidos]);
 
-  // Cerrar con ESC
+
   useEffect(() => {
     if (!estaAbierto) return;
     const handleEsc = (e) => {
@@ -1242,7 +1242,7 @@ export default function CoordinadorOverlay({
             </div>
           )}
 
-          {/* 5. HISTORIAL Y ESTADÍSTICAS */}
+          {}
           {tab === "historial" && (
             <div className="co-box">
               <div className="co-box-title">
@@ -1392,4 +1392,4 @@ export default function CoordinadorOverlay({
       )}
     </>
   );
-}
+} 
