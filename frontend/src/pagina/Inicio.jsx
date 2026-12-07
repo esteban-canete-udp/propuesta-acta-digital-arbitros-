@@ -7,6 +7,7 @@ import BuscadorArbitros from '../components/arbitros/BuscadorArbitros.jsx';
 import Calendario from '../components/calendario/Calendario.jsx';
 import LoginModal from '../components/login/LoginModal.jsx';
 import ControlArbitralOverlay from '../components/ControlArbitralOverlay.jsx';
+import CoordinadorOverlay from '../components/CoordinadorOverlay.jsx';
 
 import { obtenerCategorias } from '../backend_comunicacion/categorias.service.js';
 import {
@@ -21,6 +22,8 @@ function Inicio() {
     const [filtroSeleccionado, setFiltroSeleccionado] = useState(null);
 
     const [controlAbierto, setControlAbierto] = useState(false);
+
+    const [coordinadorAbierto, setCoordinadorAbierto] = useState(false);
 
     const [partidoControlId, setPartidoControlId] = useState(null);
 
@@ -90,6 +93,7 @@ function Inicio() {
 
             setUsuario(null);
             setControlAbierto(false);
+            setCoordinadorAbierto(false);
             setPartidoControlId(null);
 
         } catch (error) {
@@ -108,11 +112,21 @@ function Inicio() {
         }
 
         setPartidoControlId(partidoId);
+
+        if (esCoordinador) {
+            setCoordinadorAbierto(true);
+            return;
+        }
+
         setControlAbierto(true);
     }
 
     function cerrarControlArbitral() {
         setControlAbierto(false);
+    }
+
+    function cerrarCoordinador() {
+        setCoordinadorAbierto(false);
     }
 
     const fechaSeleccionada =
@@ -251,6 +265,18 @@ function Inicio() {
                     partidosExternos={DATOS_MOCK}
                     partidoInicialId={partidoControlId}
                     permitirCambioRolDemo={false}
+                />
+
+            )}
+
+            {esCoordinador && (
+
+                <CoordinadorOverlay
+                    abierto={coordinadorAbierto}
+                    onCerrar={cerrarCoordinador}
+                    usuario={usuario}
+                    partidosExternos={DATOS_MOCK}
+                    partidoInicialId={partidoControlId}
                 />
 
             )}
