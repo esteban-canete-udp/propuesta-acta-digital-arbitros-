@@ -6,9 +6,9 @@ import PartidosDia, { DATOS_MOCK } from '../components/partidos/PartidosDia.jsx'
 import BuscadorArbitros from '../components/arbitros/BuscadorArbitros.jsx';
 import Calendario from '../components/calendario/Calendario.jsx';
 import LoginModal from '../components/login/LoginModal.jsx';
-
 import ControlArbitralOverlay from '../components/ControlArbitralOverlay.jsx';
 
+import { obtenerCategorias } from '../backend_comunicacion/categorias.service.js';
 import {
     obtenerSesion,
     cerrarSesion
@@ -24,6 +24,10 @@ function Inicio() {
 
     const [partidoControlId, setPartidoControlId] = useState(null);
 
+    const [categorias, setCategorias] = useState([]);
+
+    const [cargandoCategorias, setCargandoCategorias] = useState(true);
+
     // Usuario autenticado
     const [usuario, setUsuario] = useState(null);
 
@@ -34,12 +38,31 @@ function Inicio() {
     const esCoordinador = usuario?.rol === 'coordinador';
 
     const tienePermiso = esArbitro || esAdministrador || esCoordinador;
+
     // Recuperar la sesion al actualizar la pagina
     useEffect(() => {
 
         obtenerSesion()
             .then(setUsuario)
             .catch(console.error);
+
+    }, []);
+
+    // Cargar categorias desde el backend / MongoDB
+    useEffect(() => {
+
+        obtenerCategorias()
+            .then((datos) => {
+                if (Array.isArray(datos) && datos.length > 0) {
+                    setCategorias(datos);
+                }
+            })
+            .catch(() => {
+                // Mantiene el respaldo local si aun no responde el backend
+            })
+            .finally(() => {
+                setCargandoCategorias(false);
+            });
 
     }, []);
 
@@ -80,13 +103,13 @@ function Inicio() {
 
     function abrirControlArbitral(partidoId = null) {
 
-    if (!tienePermiso) {
-        return;
-    }
+        if (!tienePermiso) {
+            return;
+        }
 
-    setPartidoControlId(partidoId);
-    setControlAbierto(true);
-}
+        setPartidoControlId(partidoId);
+        setControlAbierto(true);
+    }
 
     function cerrarControlArbitral() {
         setControlAbierto(false);
@@ -145,6 +168,8 @@ function Inicio() {
             <div className="main-container">
 
                 <Sidebar
+                    categorias={categorias}
+                    cargando={cargandoCategorias}
                     filtroSeleccionado={filtroSeleccionado}
                     onSeleccionarFiltro={setFiltroSeleccionado}
                 />
@@ -200,13 +225,13 @@ function Inicio() {
                         cursor: 'pointer',
                         boxShadow: '0 8px 24px rgba(163, 230, 53, 0.35)',
                     }}
-                >   
-                {/* que el boton varie segun quien lo usa */}
+                >
+                    {/* que el boton varie segun quien lo usa */}
                     {esAdministrador
-            ? 'PANEL ADMINISTRATIVO'
-            : esCoordinador
-            ? 'PANEL COORDINADOR'
-            : 'CONTROL ARBITRAL'}
+                        ? 'PANEL ADMINISTRATIVO'
+                        : esCoordinador
+                        ? 'PANEL COORDINADOR'
+                        : 'CONTROL ARBITRAL'}
                 </button>
 
             )}

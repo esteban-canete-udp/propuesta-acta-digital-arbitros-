@@ -23,7 +23,31 @@ const CATEGORIAS_MOCK = [
     },
 ];
 
-function Sidebar({ filtroSeleccionado, onSeleccionarFiltro }) {
+function normalizarCompeticiones(pais) {
+    if (Array.isArray(pais.competiciones) && pais.competiciones.length > 0) {
+        return pais.competiciones.map((comp) =>
+            typeof comp === 'string'
+                ? { nombre: comp, equipos: [] }
+                : { nombre: comp.nombre || comp.liga, equipos: comp.equipos || [] }
+        );
+    }
+    if (pais.liga) {
+        return [{ nombre: pais.liga, equipos: pais.equipos || [] }];
+    }
+    return [];
+}
+
+function Sidebar({
+    categorias = CATEGORIAS_MOCK,
+    cargando = false,
+    filtroSeleccionado,
+    onSeleccionarFiltro,
+}) {
+    const listaCategorias =
+        Array.isArray(categorias) && categorias.length > 0
+            ? categorias
+            : CATEGORIAS_MOCK;
+
     const manejarClickFiltro = (e, tipo, valor) => {
         e.preventDefault();
         if (filtroSeleccionado?.tipo === tipo && filtroSeleccionado?.valor === valor) {
@@ -40,40 +64,65 @@ function Sidebar({ filtroSeleccionado, onSeleccionarFiltro }) {
         <aside className="sidebar">
             <div className="sidebar-heading">Categorías</div>
 
-            {CATEGORIAS_MOCK.map((cat) => (
-                <details className="category-card" key={cat.continente}>
+            {cargando && listaCategorias === CATEGORIAS_MOCK && (
+                <div className="category-item">Cargando categorías...</div>
+            )}
+
+            {listaCategorias.map((cat) => (
+                <details className="category-card" key={cat._id || cat.continente}>
                     <summary>
                         <span>{cat.continente}</span>
                         <span className="arrow">▼</span>
                     </summary>
                     <div className="category-body">
-                        {cat.paises.map((pais) => (
-                            <details className="sub-category" key={pais.nombre}>
-                                <summary>
-                                    <span>{pais.nombre}</span>
-                                    <span className="sub-arrow">▼</span>
-                                </summary>
-                                <div className="sub-body">
-                                    <a
-                                        href="#"
-                                        className={`category-item ${estaActivo('liga', pais.liga) ? 'active' : ''}`}
-                                        onClick={(e) => manejarClickFiltro(e, 'liga', pais.liga)}
-                                    >
-                                        🏆 {pais.liga}
-                                    </a>
-                                    {pais.equipos.map((equipo) => (
-                                        <a
-                                            key={equipo}
-                                            href="#"
-                                            className={`category-item ${estaActivo('equipo', equipo) ? 'active' : ''}`}
-                                            onClick={(e) => manejarClickFiltro(e, 'equipo', equipo)}
-                                        >
-                                            {equipo}
-                                        </a>
-                                    ))}
-                                </div>
-                            </details>
-                        ))}
+                        {(cat.paises || []).map((pais) => {
+                            const competiciones = normalizarCompeticiones(pais);
+                            const equiposSinCompeticion =
+                                competiciones.length === 0 ? (pais.equipos || []) : [];
+
+                            return (
+                                <details className="sub-category" key={pais._id || pais.nombre}>
+                                    <summary>
+                                        <span>{pais.nombre}</span>
+                                        <span className="sub-arrow">▼</span>
+                                    </summary>
+                                    <div className="sub-body">
+                                        {competiciones.map((comp) => (
+                                            <div key={comp.nombre}>
+                                                <a
+                                                    href="#"
+                                                    className={`category-item ${estaActivo('liga', comp.nombre) ? 'active' : ''}`}
+                                                    onClick={(e) => manejarClickFiltro(e, 'liga', comp.nombre)}
+                                                >
+                                                    🏆 {comp.nombre}
+                                                </a>
+                                                {(comp.equipos || []).map((equipo) => (
+                                                    <a
+                                                        key={equipo}
+                                                        href="#"
+                                                        className={`category-item ${estaActivo('equipo', equipo) ? 'active' : ''}`}
+                                                        onClick={(e) => manejarClickFiltro(e, 'equipo', equipo)}
+                                                    >
+                                                        {equipo}
+                                                    </a>
+                                                ))}
+                                            </div>
+                                        ))}
+
+                                        {equiposSinCompeticion.map((equipo) => (
+                                            <a
+                                                key={equipo}
+                                                href="#"
+                                                className={`category-item ${estaActivo('equipo', equipo) ? 'active' : ''}`}
+                                                onClick={(e) => manejarClickFiltro(e, 'equipo', equipo)}
+                                            >
+                                                {equipo}
+                                            </a>
+                                        ))}
+                                    </div>
+                                </details>
+                            );
+                        })}
                     </div>
                 </details>
             ))}
